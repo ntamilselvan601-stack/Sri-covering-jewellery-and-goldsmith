@@ -1,0 +1,6 @@
+{
+  "name": "Sri Covering Jewellery & Gold Smith",
+  "description": "Mobile-first dark glassmorphism customer storefront with automatic Google Sheets catalog, instant Order Now WhatsApp checkout, and direct-photo custom goldsmith orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

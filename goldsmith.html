@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom Goldsmith Order — Sri Covering Jewellery &amp; Gold Smith</title>
+    <meta
+      name="description"
+      content="Upload a jewellery design photo directly from your phone and send your custom order request to Sri Covering Jewellery &amp; Gold Smith on WhatsApp."
+    />
+    <meta property="og:title" content="Custom Goldsmith Order — Sri Covering Jewellery &amp; Gold Smith" />
+    <meta
+      property="og:description"
+      content="Simple custom jewellery order form with direct phone photo upload and WhatsApp ordering."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="goldsmith">
+    <!-- Compact Customer Header -->
+    <header class="shop-header">
+      <div class="container">
+        <div class="header-row">
+          <a href="./index.html" class="brand-link">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <polygon points="12 2 20 9 12 22 4 9 12 2"></polygon>
+              </svg>
+            </span>
+            <span class="brand-short" data-brand-short>Sri Covering</span>
+            <span class="brand-full" data-brand-name>Sri Covering Jewellery &amp; Gold Smith</span>
+          </a>
+
+          <a href="./index.html" class="header-cta">Catalog</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="goldsmith-wrap">
+            <h1 class="section-heading">Custom Goldsmith Order</h1>
+            <p class="section-sub">Upload your design photo from your phone and enter your delivery details.</p>
+
+            <div class="glass-panel">
+              <div data-gs-success hidden></div>
+
+              <form class="form-stack" data-gs-form novalidate>
+                <div class="form-error" data-gs-error hidden></div>
+
+                <div class="form-group">
+                  <label for="gs-name">Customer Name *</label>
+                  <input id="gs-name" name="customerName" type="text" class="input" required placeholder="Enter your full name" autocomplete="name" />
+                </div>
+
+                <div class="form-group">
+                  <label for="gs-wa">WhatsApp Number *</label>
+                  <input id="gs-wa" name="whatsappNumber" type="tel" class="input" required placeholder="10-digit WhatsApp number" autocomplete="tel" />
+                </div>
+
+                <div class="form-group">
+                  <label for="gs-design">Design Details *</label>
+                  <input id="gs-design" name="design" type="text" class="input" required placeholder="e.g. Ring / Bangle / Chain, weight, size, finish" />
+                </div>
+
+                <div class="form-group">
+                  <label for="gs-addr">Delivery Address *</label>
+                  <textarea id="gs-addr" name="address" class="textarea" required placeholder="House/Door No, Street, Area, City, Pincode" autocomplete="street-address"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="gs-photo">Design Photo *</label>
+                  <div class="dropzone" data-dropzone tabindex="0" role="button" aria-label="Upload design photo from phone">
+                    <input id="gs-photo" type="file" accept="image/*" class="sr-only" data-gs-file />
+                    <div class="dropzone-icon" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                      </svg>
+                    </div>
+                    <p class="dropzone-title">Tap to upload or take photo</p>
+                    <p class="dropzone-sub">JPG, PNG, or WEBP</p>
+                  </div>
+                  <div data-gs-preview></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" data-gs-submit>
+                  Submit &amp; Open WhatsApp
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shop-footer">
+      <div class="container">
+        <p class="footer-shop-name" data-brand-name>Sri Covering Jewellery &amp; Gold Smith</p>
+        <p class="footer-address" data-shop-address>கம்மாளர் தெரு, ஒரத்தநாடு, தஞ்சாவூர்</p>
+        <p class="footer-contacts">
+          <span>Contact: </span>
+          <a href="tel:9489577539">9489577539</a>
+          <span aria-hidden="true"> · </span>
+          <a href="tel:996598183">996598183</a>
+        </p>
+        <p class="footer-copy">&copy; <span data-current-year>2026</span> <span data-brand-name>Sri Covering Jewellery &amp; Gold Smith</span></p>
+      </div>
+    </footer>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

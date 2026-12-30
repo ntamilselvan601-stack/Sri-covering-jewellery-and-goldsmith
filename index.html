@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Covering Jewellery &amp; Gold Smith</title>
+    <meta
+      name="description"
+      content="Browse jewellery designs, check weight and pricing, and place instant WhatsApp orders with Sri Covering Jewellery &amp; Gold Smith."
+    />
+    <meta property="og:title" content="Sri Covering Jewellery &amp; Gold Smith" />
+    <meta
+      property="og:description"
+      content="Mobile-first dark jewellery catalog with instant Order Now WhatsApp checkout and custom goldsmith design uploads."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="catalog">
+    <!-- Compact Customer Header -->
+    <header class="shop-header">
+      <div class="container">
+        <div class="header-row">
+          <a href="./index.html" class="brand-link" data-home-link>
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <polygon points="12 2 20 9 12 22 4 9 12 2"></polygon>
+              </svg>
+            </span>
+            <span class="brand-short" data-brand-short>Sri Covering</span>
+            <span class="brand-full" data-brand-name>Sri Covering Jewellery &amp; Gold Smith</span>
+          </a>
+
+          <a href="./goldsmith.html" class="header-cta">Custom Order</a>
+        </div>
+
+        <div class="header-search-wrap">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <label class="sr-only" for="catalog-search">Search jewellery</label>
+            <input
+              id="catalog-search"
+              type="search"
+              class="search-input"
+              placeholder="Search earrings, rings, bangles, model no..."
+              data-search-input
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SCREEN 1: Home / Catalog Screen -->
+      <div class="page-view" data-view="catalog">
+        <section class="section" style="padding-bottom: 8px;">
+          <div class="container">
+            <h1 class="section-heading">Categories</h1>
+            <div class="categories-grid" data-categories-grid></div>
+          </div>
+        </section>
+
+        <section class="section" id="products">
+          <div class="container">
+            <h2 class="section-heading" data-products-heading>All Designs</h2>
+            <div class="product-grid" data-product-grid aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SCREEN 2: Product Detail View -->
+      <div class="page-view" data-view="detail" hidden>
+        <section class="section">
+          <div class="container">
+            <button type="button" class="back-btn" data-back-catalog>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Back</span>
+            </button>
+
+            <div data-detail-container></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="shop-footer">
+      <div class="container">
+        <p class="footer-shop-name" data-brand-name>Sri Covering Jewellery &amp; Gold Smith</p>
+        <p class="footer-address" data-shop-address>கம்மாளர் தெரு, ஒரத்தநாடு, தஞ்சாவூர்</p>
+        <p class="footer-contacts">
+          <span>Contact: </span>
+          <a href="tel:9489577539">9489577539</a>
+          <span aria-hidden="true"> · </span>
+          <a href="tel:996598183">996598183</a>
+        </p>
+        <p class="footer-copy">&copy; <span data-current-year>2026</span> <span data-brand-name>Sri Covering Jewellery &amp; Gold Smith</span></p>
+      </div>
+    </footer>
+
+    <!-- Instant Order Modal (Triggered by "Order Now") -->
+    <div class="backdrop" data-backdrop></div>
+
+    <div class="modal" data-order-modal role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title" id="order-modal-title">Order Now</h2>
+          <button type="button" class="close-btn" data-close-modal aria-label="Close">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div data-order-summary></div>
+
+          <div data-order-success hidden></div>
+
+          <form class="form-stack" data-order-form novalidate>
+            <div class="form-error" data-order-error hidden></div>
+
+            <div class="form-group">
+              <label for="cust-name">Customer Name *</label>
+              <input id="cust-name" name="customerName" type="text" class="input" required placeholder="Enter your full name" autocomplete="name" />
+            </div>
+
+            <div class="form-group">
+              <label for="cust-wa">WhatsApp Number *</label>
+              <input id="cust-wa" name="whatsappNumber" type="tel" class="input" required placeholder="10-digit WhatsApp number" autocomplete="tel" />
+            </div>
+
+            <div class="form-group">
+              <label for="cust-addr">Delivery Address *</label>
+              <textarea id="cust-addr" name="address" class="textarea" required placeholder="House/Door No, Street, Area, City, Pincode" autocomplete="street-address"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" data-order-submit>
+              Confirm &amp; Open WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

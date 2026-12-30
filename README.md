@@ -1,11 +1,30 @@
-<div align="center">
+# Sri Covering Jewellery & Gold Smith
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Customer-only, mobile-first dark-themed storefront connected to your Google Sheet with automatic WhatsApp ordering to **9489577529**.
 
-  <h1>Built with AI Studio</h2>
+## Google Sheet Tabs & Exact Columns
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **`Products`**: `ProductID`, `ProductName`, `Category`, `Price`, `StockQuantity`, `Description`, `ImageURL`, `Type`
+- **`Orders`**: `OrderID`, `CustomerName`, `Phone`, `Items`, `TotalAmount`, `OrderStatus`, `OrderDate`, `Address`
+- **`Goldsmith Orders`**: `Customer Name`, `Design`, `Contact`, `Upload`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Setup Steps
 
-</div>
+1. Open your Google Sheet and go to **Extensions → Apps Script**.
+2. Replace `Code.gs` with the included **`Code.gs`** file and click **Save**.
+3. Run **`setupSheets()`** once (approve Sheets & Drive permissions). Existing rows are preserved.
+4. Click **Deploy → New deployment → Web app**:
+   - **Execute as:** `Me`
+   - **Who has access:** `Anyone`
+5. Copy the generated Web App URL (ending in **`/exec`**) and paste it into `SCRIPT_URL` in **`config.js`**.
+
+## Configured Shop Details
+
+- **Primary WhatsApp Orders:** `9489577529` (`https://wa.me/919489577529`)
+- **Shop Address (Footer):** `கம்மாளர் தெரு, ஒரத்தநாடு, தஞ்சாவூர்`
+- **Secondary Contact Numbers (Footer):** `9489577539`, `996598183`
+- **Uploaded Goldsmith Photos Folder:** `Sri Covering Goldsmith Designs` (Google Drive)
+
+## Hosting
+
+Upload `index.html`, `goldsmith.html`, `styles.css`, `config.js`, and `app.js` together to any static host, or run `npm run build` with Vite to bundle everything into `dist/`.
