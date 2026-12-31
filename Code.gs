@@ -5,6 +5,7 @@
  *   - Products:         ProductID, ProductName, Category, Price, StockQuantity, Description, ImageURL, Type
  *   - Orders:           OrderID, CustomerName, Phone, Items, TotalAmount, OrderStatus, OrderDate, Address
  *   - Goldsmith Orders: Customer Name, Design, Contact, Upload
+ *   - Users Database:   Email, Password (in spreadsheet 1VKpLl46GiAandJe6_NgvZMmODGuSPKXhqZHd-e2NlEI)
  *
  * Setup:
  *   1. Open your Google Sheet -> Extensions -> Apps Script.
@@ -13,13 +14,17 @@
  *   4. Deploy -> New deployment -> Web app:
  *        - Execute as: Me
  *        - Who has access: Anyone
- *   5. Paste the generated Web App "/exec" URL into config.js -> SCRIPT_URL.
+ *   5. Paste the generated Web App "/exec" URL into config.js -> SCRIPT_URL (or USERS_SCRIPT_URL).
  */
+
+var USERS_SHEET_ID = '1VKpLl46GiAandJe6_NgvZMmODGuSPKXhqZHd-e2NlEI';
+var PASSWORD_HASH_ROUNDS = 1000;
 
 var SHEET_NAMES = {
   PRODUCTS: 'Products',
   ORDERS: 'Orders',
   GOLDSMITH: 'Goldsmith Orders',
+  USERS: 'Users Database',
 };
 
 var UPLOAD_FOLDER_NAME = 'Sri Covering Goldsmith Designs';
@@ -59,8 +64,13 @@ var GOLDSMITH_HEADERS = [
   'Upload',
 ];
 
+var USER_HEADERS = [
+  'Email',
+  'Password',
+];
+
 /**
- * One-time setup: ensures all 3 exact tabs and the Drive upload folder exist.
+ * One-time setup: ensures all tabs and the Drive upload folder exist.
  * Does NOT overwrite or delete existing rows.
  */
 function setupSheets() {
@@ -68,8 +78,9 @@ function setupSheets() {
   getOrCreateSheet_(ss, SHEET_NAMES.PRODUCTS, PRODUCT_HEADERS);
   getOrCreateSheet_(ss, SHEET_NAMES.ORDERS, ORDER_HEADERS);
   getOrCreateSheet_(ss, SHEET_NAMES.GOLDSMITH, GOLDSMITH_HEADERS);
+  getUsersSheet_(true);
   getOrCreateUploadFolder_();
-  return 'Ready: Products, Orders, Goldsmith Orders tabs and Drive folder verified.';
+  return 'Ready: Products, Orders, Goldsmith Orders, Users Database tabs and Drive folder verified.';
 }
 
 /**
@@ -167,6 +178,12 @@ function doPost(e) {
     }
     if (action === 'submitGoldsmithOrder') {
       return handleGoldsmith_(payload);
+    }
+    if (action === 'loginUser') {
+      return handleLogin_(payload);
+    }
+    if (action === 'registerUser') {
+      return handleRegister_(payload);
     }
 
     return jsonResponse_({ ok: false, error: 'Unknown action.' });
@@ -304,6 +321,220 @@ function savePhotoToDrive_(folder, customerName, photo) {
   var file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return 'https://drive.google.com/file/d/' + file.getId() + '/view?usp=sharing';
+}
+
+/**
+ * Opens the "Users Database" sheet containing Email & Password columns.
+ * Checks USERS_SHEET_ID first, then falls back to the active spreadsheet.
+ */
+function getUsersSheet_(createIfMissing) {
+  var ss = null;
+  if (USERS_SHEET_ID) {
+    try {
+      ss = SpreadsheetApp.openById(USERS_SHEET_ID);
+    } catch (_err) {
+      ss = null;
+    }
+  }
+  if (!ss) {
+    ss = SpreadsheetApp.getActiveSpreadsheet();
+  }
+  if (!ss) {
+    throw new Error('Unable to access the Users Database spreadsheet.');
+  }
+
+  var sheet = ss.getSheetByName(SHEET_NAMES.USERS);
+  if (!sheet) {
+    var allSheets = ss.getSheets();
+    var targetLower = SHEET_NAMES.USERS.toLowerCase();
+    for (var i = 0; i < allSheets.length; i++) {
+      if (allSheets[i].getName().trim().toLowerCase() === targetLower) {
+        sheet = allSheets[i];
+        break;
+      }
+    }
+    if (!sheet && allSheets.length > 0) {
+      for (var j = 0; j < allSheets.length; j++) {
+        var firstRow = allSheets[j].getLastRow() > 0
+          ? allSheets[j].getRange(1, 1, 1, Math.max(2, allSheets[j].getLastColumn())).getValues()[0]
+          : [];
+        var normalized = firstRow.map(function (h) {
+          return String(h || '').trim().toLowerCase();
+        });
+        if (normalized.indexOf('email') !== -1 && normalized.indexOf('password') !== -1) {
+          sheet = allSheets[j];
+          break;
+        }
+      }
+    }
+  }
+
+  if (!sheet && createIfMissing) {
+    sheet = getOrCreateSheet_(ss, SHEET_NAMES.USERS, USER_HEADERS);
+  }
+  if (!sheet) {
+    throw new Error('Tab "Users Database" with Email and Password columns was not found.');
+  }
+  return sheet;
+}
+
+function getUserColumnIndexes_(headerRow) {
+  var normalized = headerRow.map(function (h) {
+    return String(h || '').trim().toLowerCase();
+  });
+  var iEmail = normalized.indexOf('email');
+  var iPassword = normalized.indexOf('password');
+  if (iEmail === -1 || iPassword === -1) {
+    throw new Error('Users Database sheet must have exact "Email" and "Password" column headers.');
+  }
+  return { email: iEmail, password: iPassword, width: Math.max(headerRow.length, iEmail + 1, iPassword + 1) };
+}
+
+function isValidEmail_(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function bytesToHex_(bytes) {
+  var out = '';
+  for (var i = 0; i < bytes.length; i++) {
+    var b = bytes[i];
+    if (b < 0) b += 256;
+    out += ('0' + b.toString(16)).slice(-2);
+  }
+  return out;
+}
+
+function timingSafeEqual_(a, b) {
+  var sa = String(a == null ? '' : a);
+  var sb = String(b == null ? '' : b);
+  var maxLen = Math.max(sa.length, sb.length);
+  var diff = sa.length ^ sb.length;
+  for (var i = 0; i < maxLen; i++) {
+    var ca = i < sa.length ? sa.charCodeAt(i) : 0;
+    var cb = i < sb.length ? sb.charCodeAt(i) : 0;
+    diff |= ca ^ cb;
+  }
+  return diff === 0;
+}
+
+function computeSaltedHash_(password, salt, rounds) {
+  var input = salt + ':' + password;
+  var digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, input, Utilities.Charset.UTF_8);
+  var total = Math.max(1, Number(rounds) || PASSWORD_HASH_ROUNDS);
+  for (var r = 1; r < total; r++) {
+    digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, digest);
+  }
+  return bytesToHex_(digest);
+}
+
+function hashPasswordForSheet_(password) {
+  var salt = Utilities.getUuid().replace(/-/g, '');
+  var hex = computeSaltedHash_(password, salt, PASSWORD_HASH_ROUNDS);
+  return 'sha256i$' + PASSWORD_HASH_ROUNDS + '$' + salt + '$' + hex;
+}
+
+function verifySheetPassword_(inputPassword, storedValue) {
+  var stored = String(storedValue == null ? '' : storedValue);
+  if (!stored) return false;
+  var match = stored.match(/^sha256i\$(\d+)\$([a-f0-9]+)\$([a-f0-9]{64})$/i);
+  if (match) {
+    var rounds = Number(match[1]);
+    var salt = match[2];
+    var expectedHex = match[3].toLowerCase();
+    var actualHex = computeSaltedHash_(inputPassword, salt, rounds);
+    return timingSafeEqual_(actualHex, expectedHex);
+  }
+  // Supports existing plaintext Password entries typed directly in the Google Sheet
+  return timingSafeEqual_(inputPassword, stored);
+}
+
+/**
+ * Verifies Email and Password against the "Users Database" sheet.
+ * Never returns the Password column to the client.
+ */
+function handleLogin_(payload) {
+  var email = String(payload.email || '').trim().toLowerCase();
+  var password = String(payload.password || '');
+
+  if (!email || !isValidEmail_(email) || !password) {
+    return jsonResponse_({ ok: false, error: 'Please enter a valid email and password.' });
+  }
+
+  var sheet = getUsersSheet_(false);
+  var values = sheet.getDataRange().getValues();
+  if (values.length <= 1) {
+    return jsonResponse_({ ok: false, error: 'Invalid email or password.' });
+  }
+
+  var cols = getUserColumnIndexes_(values[0]);
+  var matched = false;
+  var matchedEmail = email;
+
+  for (var i = 1; i < values.length; i++) {
+    var rowEmail = String(values[i][cols.email] || '').trim().toLowerCase();
+    if (!rowEmail || rowEmail !== email) continue;
+    var rowPassword = values[i][cols.password];
+    if (verifySheetPassword_(password, rowPassword)) {
+      matched = true;
+      matchedEmail = rowEmail;
+    }
+    break;
+  }
+
+  if (!matched) {
+    return jsonResponse_({ ok: false, error: 'Invalid email or password.' });
+  }
+
+  return jsonResponse_({
+    ok: true,
+    user: { email: matchedEmail },
+  });
+}
+
+/**
+ * Registers a new user row in "Users Database" using exact Email & Password columns.
+ * Stores a salted multi-round SHA-256 hash instead of plaintext.
+ */
+function handleRegister_(payload) {
+  var email = String(payload.email || '').trim().toLowerCase();
+  var password = String(payload.password || '');
+
+  if (!email || !isValidEmail_(email)) {
+    return jsonResponse_({ ok: false, error: 'Please enter a valid email address.' });
+  }
+  if (password.length < 8) {
+    return jsonResponse_({ ok: false, error: 'Password must be at least 8 characters.' });
+  }
+
+  var sheet = getUsersSheet_(true);
+  var values = sheet.getDataRange().getValues();
+  var cols = values.length > 0
+    ? getUserColumnIndexes_(values[0])
+    : { email: 0, password: 1, width: 2 };
+
+  for (var i = 1; i < values.length; i++) {
+    var existingEmail = String(values[i][cols.email] || '').trim().toLowerCase();
+    if (existingEmail === email) {
+      return jsonResponse_({
+        ok: false,
+        error: 'An account with this email already exists. Please sign in.',
+      });
+    }
+  }
+
+  var newRow = [];
+  for (var c = 0; c < cols.width; c++) {
+    newRow.push('');
+  }
+  newRow[cols.email] = sanitizeCell_(email);
+  newRow[cols.password] = hashPasswordForSheet_(password);
+
+  sheet.appendRow(newRow);
+
+  return jsonResponse_({
+    ok: true,
+    user: { email: email },
+  });
 }
 
 function getOrCreateUploadFolder_() {

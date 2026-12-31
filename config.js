@@ -8,8 +8,15 @@ window.SHOP_CONFIG = {
   // Google Apps Script Web App URL (ends with /exec)
   SCRIPT_URL: '',
 
+  // Optional separate Apps Script Web App "/exec" URL for the Users Database sheet.
+  // Leave blank to reuse SCRIPT_URL above (Code.gs opens USERS_SHEET_ID directly).
+  USERS_SCRIPT_URL: '',
+
+  // Users Database Google Sheet ID & exact tab name (used by Code.gs)
+  USERS_SHEET_ID: '1VKpLl46GiAandJe6_NgvZMmODGuSPKXhqZHd-e2NlEI',
+
   // Synced Google Sheet CSV snapshot (used automatically when SCRIPT_URL is blank)
-  PRODUCTS_CSV_URL: '/assets/aistudio/Sri_Covering_Jewelry___Store_Database_987457ec',
+  PRODUCTS_CSV_URL: './assets/aistudio/Sri_Covering_Jewelry___Store_Database_987457ec',
 
   // Shop Identity
   SHOP_NAME: 'Sri Covering Jewellery',
@@ -28,6 +35,7 @@ window.SHOP_CONFIG = {
     PRODUCTS: 'Products',
     ORDERS: 'Orders',
     GOLDSMITH: 'Goldsmith Orders',
+    USERS: 'Users Database',
   },
 
   // Currency
@@ -36,11 +44,11 @@ window.SHOP_CONFIG = {
 
   // Categories displayed on the Home / Catalog screen
   CATEGORIES: [
-    { name: 'Earrings', image: '/src/assets/images/cat_earrings_dark_1798629648021.jpg' },
-    { name: 'Rings', image: '/src/assets/images/cat_rings_dark_1798629647964.jpg' },
-    { name: 'Bangles', image: '/src/assets/images/cat_bangles_dark_1798629649037.jpg' },
-    { name: 'Necklace', image: '/src/assets/images/cat_necklace_dark_1798629649228.jpg' },
-    { name: 'Chains', image: '/src/assets/images/cat_chains_dark_1798629649613.jpg' },
+    { name: 'Earrings', image: './src/assets/images/cat_earrings_dark_1798629648021.jpg' },
+    { name: 'Rings', image: './src/assets/images/cat_rings_dark_1798629647964.jpg' },
+    { name: 'Bangles', image: './src/assets/images/cat_bangles_dark_1798629649037.jpg' },
+    { name: 'Necklace', image: './src/assets/images/cat_necklace_dark_1798629649228.jpg' },
+    { name: 'Chains', image: './src/assets/images/cat_chains_dark_1798629649613.jpg' },
     { name: 'Custom Order', href: './goldsmith.html', isCustomLink: true },
   ],
 

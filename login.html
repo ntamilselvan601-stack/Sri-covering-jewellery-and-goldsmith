@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Sri Covering Jewellery</title>
+    <meta
+      name="description"
+      content="Sign in or create an account with email and password at Sri Covering Jewellery."
+    />
+    <meta property="og:title" content="Sign In — Sri Covering Jewellery" />
+    <meta
+      property="og:description"
+      content="Email and password sign-in for Sri Covering Jewellery."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="login">
+    <!-- Compact Header -->
+    <header class="shop-header">
+      <div class="container">
+        <div class="header-row">
+          <a href="./index.html" class="brand-link">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <polygon points="12 2 20 9 12 22 4 9 12 2"></polygon>
+              </svg>
+            </span>
+            <span class="brand-short" data-brand-short>Sri Covering</span>
+            <span class="brand-full" data-brand-name>Sri Covering Jewellery</span>
+          </a>
+
+          <div class="header-actions">
+            <a href="./index.html" class="header-cta">Catalog</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section auth-section">
+        <div class="container">
+          <div class="auth-wrap">
+            <div class="glass-panel auth-card">
+              <!-- Active Session View -->
+              <div class="auth-signed-in" data-auth-signed-in hidden>
+                <div class="auth-avatar" data-signed-in-initial aria-hidden="true">S</div>
+                <h1 class="auth-title">You are signed in</h1>
+                <p class="auth-sub" data-signed-in-email></p>
+                <div class="form-stack">
+                  <a href="./index.html" class="btn btn-primary btn-full" data-continue-link>
+                    Continue to Catalog
+                  </a>
+                  <button type="button" class="btn btn-glass btn-full" data-sign-out>
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+
+              <!-- Email & Password Auth View -->
+              <div data-auth-forms-wrap>
+                <div class="auth-head">
+                  <h1 class="auth-title" data-auth-heading>Sign In</h1>
+                  <p class="auth-sub" data-auth-sub>
+                    Sign in with your email and password from the Users Database sheet.
+                  </p>
+                </div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                  <button
+                    type="button"
+                    role="tab"
+                    class="auth-tab is-active"
+                    aria-selected="true"
+                    data-auth-tab="signin"
+                  >
+                    Sign In
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    class="auth-tab"
+                    aria-selected="false"
+                    data-auth-tab="signup"
+                  >
+                    Create Account
+                  </button>
+                </div>
+
+                <form class="form-stack" data-auth-form novalidate>
+                  <div class="form-error" data-auth-error role="alert" hidden></div>
+                  <div class="form-success" data-auth-success role="status" hidden></div>
+
+                  <div class="form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input
+                      id="auth-email"
+                      name="email"
+                      type="email"
+                      class="input"
+                      required
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      inputmode="email"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <div class="password-field">
+                      <input
+                        id="auth-password"
+                        name="password"
+                        type="password"
+                        class="input"
+                        required
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                      />
+                      <button
+                        type="button"
+                        class="password-toggle"
+                        data-toggle-password="auth-password"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                      </button>
+                    </div>
+                    <p class="auth-hint" data-password-hint hidden>Use at least 8 characters.</p>
+                  </div>
+
+                  <div class="form-group" data-confirm-group hidden>
+                    <label for="auth-confirm">Confirm Password</label>
+                    <div class="password-field">
+                      <input
+                        id="auth-confirm"
+                        name="confirmPassword"
+                        type="password"
+                        class="input"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                      />
+                      <button
+                        type="button"
+                        class="password-toggle"
+                        data-toggle-password="auth-confirm"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                          <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-full" data-auth-submit>
+                    Sign In
+                  </button>
+                </form>
+
+                <p class="auth-note">
+                  Verified directly against the Users Database Google Sheet.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shop-footer">
+      <div class="container">
+        <p class="footer-shop-name" data-brand-name>Sri Covering Jewellery</p>
+        <p class="footer-address" data-shop-address>கம்மாளர் தெரு, ஒரத்தநாடு, தஞ்சாவூர்</p>
+        <p class="footer-contacts">
+          <span>Contact: </span>
+          <a href="tel:9489577539">9489577539</a>
+          <span aria-hidden="true"> · </span>
+          <a href="tel:996598183">996598183</a>
+        </p>
+        <p class="footer-copy">&copy; <span data-current-year>2026</span> <span data-brand-name>Sri Covering Jewellery</span></p>
+      </div>
+    </footer>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+    <script src="./auth.js"></script>
+  </body>
+</html>

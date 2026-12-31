@@ -7,6 +7,7 @@ Customer-only, mobile-first dark-themed storefront connected to your Google Shee
 - **`Products`**: `ProductID`, `ProductName`, `Category`, `Price`, `StockQuantity`, `Description`, `ImageURL`, `Type`
 - **`Orders`**: `OrderID`, `CustomerName`, `Phone`, `Items`, `TotalAmount`, `OrderStatus`, `OrderDate`, `Address`
 - **`Goldsmith Orders`**: `Customer Name`, `Design`, `Contact`, `Upload`
+- **`Users Database`**: `Email`, `Password` (Spreadsheet ID: `1VKpLl46GiAandJe6_NgvZMmODGuSPKXhqZHd-e2NlEI`)
 
 ## Setup Steps
 
@@ -16,7 +17,7 @@ Customer-only, mobile-first dark-themed storefront connected to your Google Shee
 4. Click **Deploy → New deployment → Web app**:
    - **Execute as:** `Me`
    - **Who has access:** `Anyone`
-5. Copy the generated Web App URL (ending in **`/exec`**) and paste it into `SCRIPT_URL` in **`config.js`**.
+5. Copy the generated Web App URL (ending in **`/exec`**) and paste it into `SCRIPT_URL` in **`config.js`** (or `USERS_SCRIPT_URL` if deploying the Users Database sheet separately).
 
 ## Configured Shop Details
 
@@ -27,4 +28,4 @@ Customer-only, mobile-first dark-themed storefront connected to your Google Shee
 
 ## Hosting
 
-Upload `index.html`, `goldsmith.html`, `styles.css`, `config.js`, and `app.js` together to any static host, or run `npm run build` with Vite to bundle everything into `dist/`.
+Upload `index.html`, `goldsmith.html`, `login.html`, `styles.css`, `config.js`, `app.js`, and `auth.js` together to any static host, or run `npm run build` with Vite to bundle everything into `dist/`.

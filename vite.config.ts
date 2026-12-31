@@ -26,7 +26,7 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
           // Copy standalone classic scripts & docs so static deployment matches root
-          const rootFiles = ['config.js', 'app.js', 'styles.css', 'Code.gs', 'README.md'];
+          const rootFiles = ['config.js', 'app.js', 'auth.js', 'styles.css', 'Code.gs', 'README.md'];
           for (const file of rootFiles) {
             const srcFile = path.resolve(__dirname, file);
             const destFile = path.resolve(distDir, file);
@@ -42,6 +42,7 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           goldsmith: path.resolve(__dirname, 'goldsmith.html'),
+          login: path.resolve(__dirname, 'login.html'),
         },
       },
     },
