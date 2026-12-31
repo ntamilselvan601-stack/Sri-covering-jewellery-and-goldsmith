@@ -10,7 +10,7 @@ window.SHOP_CONFIG = {
 
   // Optional separate Apps Script Web App "/exec" URL for the Users Database sheet.
   // Leave blank to reuse SCRIPT_URL above (Code.gs opens USERS_SHEET_ID directly).
-  USERS_SCRIPT_URL: '',
+  USERS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbycXovm9L19dmerySkG6WGflCpjuI2gCICLx6r55y25-51_huOU4Y0Zm4L356jZoSjG9g/exec',
 
   // Users Database Google Sheet ID & exact tab name (used by Code.gs)
   USERS_SHEET_ID: '1VKpLl46GiAandJe6_NgvZMmODGuSPKXhqZHd-e2NlEI',
@@ -28,7 +28,7 @@ window.SHOP_CONFIG = {
 
   // Shop Address & Secondary Contact Numbers (displayed in footer)
   SHOP_ADDRESS: 'கம்மாளர் தெரு, ஒரத்தநாடு, தஞ்சாவூர்',
-  SECONDARY_PHONES: ['9489577539', '996598183'],
+  SECONDARY_PHONES: ['9489577539', '9965981832'],
 
   // Exact Google Sheet Tabs
   SHEET_TABS: {
