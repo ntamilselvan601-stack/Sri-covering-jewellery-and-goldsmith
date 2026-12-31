@@ -1,5 +1,5 @@
 /**
- * Sri Covering Jewellery & Gold Smith — Storefront Logic (app.js)
+ * Sri Covering Jewellery — Storefront Logic (app.js)
  *
  * Connected Google Sheet exact tabs & columns:
  *   - Products:         ProductID, ProductName, Category, Price, StockQuantity, Description, ImageURL, Type (or CoveringType)
@@ -156,7 +156,7 @@
 
   function hydrateBrand() {
     document.querySelectorAll('[data-brand-name]').forEach(function (el) {
-      el.textContent = CFG.SHOP_NAME || 'Sri Covering Jewellery & Gold Smith';
+      el.textContent = CFG.SHOP_NAME || 'Sri Covering Jewellery';
     });
     document.querySelectorAll('[data-brand-short]').forEach(function (el) {
       el.textContent = CFG.SHORT_NAME || 'Sri Covering';
@@ -565,7 +565,7 @@
         }
 
         var lines = [
-          '*New Order — ' + (CFG.SHOP_NAME || 'Sri Covering Jewellery & Gold Smith') + '*',
+          '*New Order — ' + (CFG.SHOP_NAME || 'Sri Covering Jewellery') + '*',
         ];
         if (orderId) lines.push('Order ID: ' + orderId);
         lines.push('');
@@ -764,7 +764,7 @@
         }
 
         var lines = [
-          '*Custom Goldsmith Order — ' + (CFG.SHOP_NAME || 'Sri Covering Jewellery & Gold Smith') + '*',
+          '*Custom Goldsmith Order — ' + (CFG.SHOP_NAME || 'Sri Covering Jewellery') + '*',
           '',
           'Customer Name: ' + customerName,
           'Design: ' + design,

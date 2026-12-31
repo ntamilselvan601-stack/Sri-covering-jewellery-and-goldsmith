@@ -1,5 +1,5 @@
 /**
- * Sri Covering Jewellery & Gold Smith — Configuration
+ * Sri Covering Jewellery — Configuration
  *
  * Paste your deployed Google Apps Script Web App "/exec" URL into SCRIPT_URL below.
  * All WhatsApp orders redirect strictly to 9489577529 (+91 9489577529).
@@ -12,7 +12,7 @@ window.SHOP_CONFIG = {
   PRODUCTS_CSV_URL: '/assets/aistudio/Sri_Covering_Jewelry___Store_Database_987457ec',
 
   // Shop Identity
-  SHOP_NAME: 'Sri Covering Jewellery & Gold Smith',
+  SHOP_NAME: 'Sri Covering Jewellery',
   SHORT_NAME: 'Sri Covering',
 
   // Primary WhatsApp order redirect number (strictly 9489577529)

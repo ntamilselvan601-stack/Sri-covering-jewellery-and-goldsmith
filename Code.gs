@@ -1,5 +1,5 @@
 /**
- * Sri Covering Jewellery & Gold Smith — Google Apps Script Backend (Code.gs)
+ * Sri Covering Jewellery — Google Apps Script Backend (Code.gs)
  *
  * Connected Google Sheet exact tabs & columns:
  *   - Products:         ProductID, ProductName, Category, Price, StockQuantity, Description, ImageURL, Type

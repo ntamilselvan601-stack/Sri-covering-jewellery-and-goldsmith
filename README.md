@@ -1,4 +1,4 @@
-# Sri Covering Jewellery & Gold Smith
+# Sri Covering Jewellery
 
 Customer-only, mobile-first dark-themed storefront connected to your Google Sheet with automatic WhatsApp ordering to **9489577529**.
 
